@@ -1,0 +1,204 @@
+{
+  "name": "all-in-one-statusbar",
+  "displayName": "All-In-One StatusBar",
+  "description": "All-in-one status bar: local/remote hardware monitor, ports & disk, server health, coding time, code stats, Git guard, countdown, water reminder, pet & boss key.",
+  "version": "2.1.0",
+  "publisher": "All-In-OneStatusBar",
+  "license": "MIT",
+  "icon": "icon.png",
+  "categories": ["Other", "Visualization"],
+  "keywords": ["statusbar", "monitor", "remote-ssh", "timer", "productivity"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhaoyewei/all-in-one-statusbar.git"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "allInOneStatusbar.toggleBossMode",
+        "title": "All-In-One StatusBar: Toggle Boss Key"
+      },
+      {
+        "command": "allInOneStatusbar.drinkWater",
+        "title": "All-In-One StatusBar: Reset Water Timer"
+      },
+      {
+        "command": "allInOneStatusbar.checkServers",
+        "title": "All-In-One StatusBar: Check Servers Now"
+      },
+      {
+        "command": "allInOneStatusbar.showPorts",
+        "title": "All-In-One StatusBar: Show Listening Ports"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "allInOneStatusbar.toggleBossMode",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b"
+      }
+    ],
+    "configuration": {
+      "title": "All-In-One StatusBar",
+      "properties": {
+        "allInOneStatusbar.language": {
+          "type": "string",
+          "default": "auto",
+          "enum": ["auto", "en", "zh-cn", "zh-tw", "ja", "ko"],
+          "enumDescriptions": [
+            "Auto (Follow VS Code Language)",
+            "English",
+            "简体中文",
+            "繁體中文",
+            "日本語",
+            "한국어"
+          ],
+          "order": 0,
+          "description": "Display language for status bar items and notifications / 状态栏与提示显示语言"
+        },
+        "allInOneStatusbar.enablePet": {
+          "type": "boolean",
+          "default": true,
+          "order": 1,
+          "description": "Enable status bar pet / mood indicator (电子宠物)"
+        },
+        "allInOneStatusbar.enableCodingTime": {
+          "type": "boolean",
+          "default": true,
+          "order": 2,
+          "description": "Enable daily coding time tracker (编码时长)"
+        },
+        "allInOneStatusbar.enableCodeStats": {
+          "type": "boolean",
+          "default": true,
+          "order": 3,
+          "description": "Enable daily added/deleted lines & typing speed (代码产值)"
+        },
+        "allInOneStatusbar.enableGitGuard": {
+          "type": "boolean",
+          "default": true,
+          "order": 4,
+          "description": "Enable uncommitted Git changes reminder (防忘提交)"
+        },
+        "allInOneStatusbar.gitWarnMinutes": {
+          "type": "number",
+          "default": 60,
+          "minimum": 5,
+          "order": 5,
+          "description": "Git Guard: warn after N minutes of uncommitted changes"
+        },
+        "allInOneStatusbar.gitWarnFiles": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "order": 6,
+          "description": "Git Guard: warn when uncommitted files reach N"
+        },
+        "allInOneStatusbar.enableSysMonitor": {
+          "type": "boolean",
+          "default": true,
+          "order": 7,
+          "description": "Enable CPU/RAM monitor (local or Remote-SSH auto-detect)"
+        },
+        "allInOneStatusbar.sysRefreshSec": {
+          "type": "number",
+          "default": 3,
+          "minimum": 1,
+          "order": 8,
+          "description": "Hardware monitor refresh interval (seconds)"
+        },
+        "allInOneStatusbar.enableDiskAndPorts": {
+          "type": "boolean",
+          "default": true,
+          "order": 9,
+          "description": "Show disk usage on hover & listening ports on click"
+        },
+        "allInOneStatusbar.enableServerCheck": {
+          "type": "boolean",
+          "default": true,
+          "order": 10,
+          "description": "Enable HTTP/TCP server health monitor (服务器存活监控)"
+        },
+        "allInOneStatusbar.serverCheckSec": {
+          "type": "number",
+          "default": 60,
+          "minimum": 10,
+          "order": 11,
+          "description": "Server health check interval (seconds)"
+        },
+        "allInOneStatusbar.servers": {
+          "type": "array",
+          "order": 12,
+          "default": [
+            { "name": "GitHub", "url": "https://api.github.com" },
+            { "name": "Local SSH", "url": "tcp://127.0.0.1:22" }
+          ],
+          "description": "Servers to monitor (supports https://... or tcp://host:port)",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "url": { "type": "string" }
+            },
+            "required": ["name", "url"]
+          }
+        },
+        "allInOneStatusbar.enableCountdown": {
+          "type": "boolean",
+          "default": true,
+          "order": 13,
+          "description": "Enable off-work & payday countdown (下班与发薪日倒计时)"
+        },
+        "allInOneStatusbar.workStartTime": {
+          "type": "string",
+          "default": "09:00",
+          "order": 14,
+          "description": "Work start time (HH:MM)"
+        },
+        "allInOneStatusbar.workEndTime": {
+          "type": "string",
+          "default": "18:30",
+          "order": 15,
+          "description": "Work end time (HH:MM)"
+        },
+        "allInOneStatusbar.payday": {
+          "type": "number",
+          "default": 15,
+          "minimum": 1,
+          "maximum": 31,
+          "order": 16,
+          "description": "Monthly payday (1-31)"
+        },
+        "allInOneStatusbar.enableWaterReminder": {
+          "type": "boolean",
+          "default": true,
+          "order": 17,
+          "description": "Enable drink water reminder (喝水提醒)"
+        },
+        "allInOneStatusbar.waterIntervalMin": {
+          "type": "number",
+          "default": 45,
+          "minimum": 1,
+          "order": 18,
+          "description": "Water reminder interval (minutes)"
+        },
+        "allInOneStatusbar.enableBossKey": {
+          "type": "boolean",
+          "default": true,
+          "order": 19,
+          "description": "Show Boss Key button in status bar (Ctrl+Alt+B / Cmd+Alt+B always works)"
+        }
+      }
+    }
+  }
+}

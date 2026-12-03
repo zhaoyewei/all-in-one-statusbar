@@ -1,0 +1,7 @@
+.git/**
+.gitignore
+.vscode/**
+.vscode-test/**
+node_modules/**
+icon.svg
+*.vsix

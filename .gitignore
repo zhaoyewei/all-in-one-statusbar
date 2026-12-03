@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Build & package artifacts
+*.vsix
+
+# Test & IDE files
+.vscode-test/
+.vscode/*
+!.vscode/extensions.json
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.log
